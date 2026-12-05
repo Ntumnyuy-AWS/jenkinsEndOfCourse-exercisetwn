@@ -70,7 +70,7 @@ pipeline {
             steps {
                 script {
                    withCredentials([gitUsernamePassword(
-                      credentialsId: 'Ntumnyuy-AWS',
+                      credentialsId: 'github-credentials',
                       gitToolName: 'Default'
                       )]) {
                    sh '''
