@@ -70,7 +70,7 @@ pipeline {
             steps {
                 script {
                     withCredentials([usernamePassword(
-                        credentialsId: 'gitlab-credentials',
+                        credentialsId: 'Ntumnyuy-AWS',
                         usernameVariable: 'USER',
                         passwordVariable: 'PASS'
                     )]) {
