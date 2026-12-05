@@ -69,20 +69,23 @@ pipeline {
         stage('commit version update') {
             steps {
                 script {
-                    withCredentials([usernamePassword(
-                        credentialsId: 'Ntumnyuy-AWS',
-                        usernameVariable: 'USER',
-                        passwordVariable: 'PASS'
-                    )]) {
-                        sh 'git config --global user.email "jenkins@example.com"'
-                        sh 'git config --global user.name "jenkins"'
-                        sh 'git remote set-url origin https://$USER:$PASS@gitlab.com/twn-devops-bootcamp/latest/08-jenkins/jenkins-exercises.git'
-                        sh 'git add .'
-                        sh 'git commit -m "ci: version bump"'
-                        sh 'git push origin HEAD:jenkins-jobs'
-                    }
-                }
+                   withCredentials([gitUsernamePassword(
+                      credentialsId: 'Ntumnyuy-AWS',
+                      gitToolName: 'Default'
+                      )]) {
+                   sh '''
+                        git config user.email "jenkins@example.com"
+                        git config user.name "jenkins"
+
+                        git add app/package.json
+
+                        git commit -m "ci: version bump" || echo "No changes to commit"
+
+                        git push https://github.com/Ntumnyuy-AWS/jenkinsEndOfCourse-exercisetwn.git HEAD:main
+                    '''
+                  }
+               }
             }
-        }
+       }
     }
 }
