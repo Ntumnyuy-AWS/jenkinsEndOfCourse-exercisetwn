@@ -59,9 +59,9 @@ pipeline {
                     usernameVariable: 'USER',
                     passwordVariable: 'PASS'
                 )]) {
-                    sh "docker build -t docker-hub-id/myapp:${IMAGE_NAME} ."
+                    sh "docker build -t nsairun/myapp:${IMAGE_NAME} ."
                     sh 'echo $PASS | docker login -u $USER --password-stdin'
-                    sh "docker push docker-hub-id/myapp:${IMAGE_NAME}"
+                    sh "docker push nsairun/myapp:${IMAGE_NAME}"
                 }
             }
         }
